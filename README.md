@@ -1,6 +1,6 @@
 # k-inference-memory
 
-K1739 · 模型内存估算 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1739 · 模型内存估算 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 大语言模型推理显存精确估算器（权重字节 + KV-Cache 字节 + 激活开销），校验精度字节数 {1,2,4} 与显存容量预算。
 
@@ -11,7 +11,7 @@ K1739 · 模型内存估算 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import inference_memory;`：
 
 ```sh
-k add kense-labs/k-inference-memory --version "^0.1.0"
+k add kense-labs/k-inference-memory --version "^0.1.1"
 k lock
 k audit
 ```
