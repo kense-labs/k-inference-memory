@@ -1,0 +1,8 @@
+{
+  "scope": "大语言模型推理显存精确估算器（权重字节 + KV-Cache 字节 + 激活开销），校验精度字节数 {1,2,4} 与显存容量预算。",
+  "domain": "精度字节数、层数、上下文长度与预算上限共 24 组状态。",
+  "mutant": [
+    "    if !(dtype_bytes == 1 || dtype_bytes == 2 || dtype_bytes == 4) {",
+    "    if !(dtype_bytes == 1 || dtype_bytes == 2) {"
+  ]
+}
