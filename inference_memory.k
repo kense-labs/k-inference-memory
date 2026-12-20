@@ -1,7 +1,7 @@
 namespace inference_memory;
 
 import std;
-import .internal.core;
+import .internal.inference_memory_core;
 
 struct MemEstimate {
     ok:           bool = false,
@@ -26,7 +26,7 @@ fn estimate_bytes(params: i64, layers: i64, kv_dim: i64, seq_len: i64, batch: i6
         return MemEstimate { ok: false, rc: 2, .. };
     }
     let wb = params * dtype_bytes;
-    let kb = core::kv_bytes(layers, kv_dim, seq_len, batch, dtype_bytes);
+    let kb = inference_memory_core::kv_bytes(layers, kv_dim, seq_len, batch, dtype_bytes);
     let tot = wb + kb;
     return MemEstimate {
         ok:           true,
