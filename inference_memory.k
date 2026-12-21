@@ -12,13 +12,13 @@ struct MemEstimate {
     fits_budget:  bool = false,
 }
 
-fn memory_diagnostic(rc: i64) -> const u8[:] {
+inline fn memory_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsupported dtype byte width (expect 1, 2, or 4)"; }
     return "invalid model parameter or sequence dimensions";
 }
 
-fn estimate_bytes(params: i64, layers: i64, kv_dim: i64, seq_len: i64, batch: i64, dtype_bytes: i64, budget_bytes: i64) -> MemEstimate {
+inline fn estimate_bytes(params: i64, layers: i64, kv_dim: i64, seq_len: i64, batch: i64, dtype_bytes: i64, budget_bytes: i64) -> MemEstimate {
     if !(dtype_bytes == 1 || dtype_bytes == 2 || dtype_bytes == 4) {
         return MemEstimate { ok: false, rc: 1, .. };
     }
